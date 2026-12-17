@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/controlpanel.tsx","./src/components/oscillatorcanvas.tsx","./src/components/phasespacechart.tsx","./src/components/resonancechart.tsx","./src/components/timeserieschart.tsx","./src/physics/oscillator.ts","./src/utils/canvas.ts"],"version":"5.9.3"}
