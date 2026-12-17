@@ -4,8 +4,6 @@ Simulatore interattivo dell'oscillatore armonico smorzato con forzante sinusoida
 
 $$\ddot{x} + \alpha \dot{x} + \omega_0^2 x = F_0 \sin(\omega t)$$
 
-Porting interattivo in **React + TypeScript + HTML5 Canvas** dell'esercizio di Laboratorio di Tecniche Numeriche (`lezione 8 / esercizio8.4`).
-
 ## Funzionalità
 - **Integratore Runge-Kutta 4 (RK4)** e confronto live con **Eulero**.
 - **Animazione fisica** massa-molla-smorzatore con vettore forzante in tempo reale.
