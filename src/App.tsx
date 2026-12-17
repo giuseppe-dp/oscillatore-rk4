@@ -96,7 +96,7 @@ export function App() {
       accumulator += dt;
 
       const stepH = Math.max(0.002, params.h);
-      const maxStepsPerFrame = 40;
+      const maxStepsPerFrame = 150;
       let steps = 0;
 
       while (accumulator >= stepH && steps < maxStepsPerFrame) {
@@ -150,13 +150,7 @@ export function App() {
         {/* Compact Scientific Header */}
         <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
-              <span className="font-mono-num text-[11px] uppercase tracking-widest text-[var(--fg-muted)]">
-                Lab TNDS · Lezione 8.4 · Runge-Kutta 4
-              </span>
-            </div>
-            <h1 className="mt-0.5 text-lg font-bold tracking-tight sm:text-xl">
+            <h1 className="text-lg font-bold tracking-tight sm:text-xl">
               Oscillatore Smorzato, Forzato &amp; Risonanza
             </h1>
           </div>

@@ -44,8 +44,8 @@ export const DEFAULT_PARAMS: OscillatorParams = {
 export const PRESETS: PresetConfig[] = [
   {
     id: "resonance",
-    label: "Risonanza (Es. 8.4)",
-    description: "Parametri originali dell'esercizio 8.4: ω = ω0 = 10 rad/s, α = 1/30.",
+    label: "Risonanza",
+    description: "Condizione di risonanza classica: ω = ω0 = 10 rad/s, α = 1/30.",
     params: { ...DEFAULT_PARAMS },
     mode: "rk4",
   },
@@ -106,7 +106,7 @@ function evalDerivative(
 }
 
 /**
- * 4th-order Runge-Kutta integration step (ported from Differential_Equations.h).
+ * 4th-order Runge-Kutta integration step.
  */
 export function stepRK4(
   state: OscillatorState,
@@ -138,7 +138,7 @@ export function stepRK4(
 }
 
 /**
- * Explicit Euler integration step (ported from Differential_Equations.h).
+ * Explicit Euler integration step.
  */
 export function stepEuler(
   state: OscillatorState,
@@ -171,25 +171,39 @@ export function theoreticalAmplitude(
 }
 
 /**
+ * Analytical resonance peak frequency: sqrt(omega0^2 - alpha^2 / 2), or 0 if overdamped.
+ */
+export function resonancePeakFrequency(omega0: number, alpha: number): number {
+  const disc = omega0 * omega0 - 0.5 * alpha * alpha;
+  return disc > 0 ? Math.sqrt(disc) : 0;
+}
+
+/**
  * Computes the resonance curve A(omega) around omega0 using RK4 after
- * skipping the transient (mirroring esercizio8.4.cpp, with safe step caps).
+ * skipping the transient (with safe step caps for interactive rendering).
  */
 export function computeResonanceCurve(
   params: OscillatorParams,
-  numPoints = 38
+  numPoints = 39
 ): { points: ResonancePoint[]; omegaMin: number; omegaMax: number; maxAmp: number } {
   const { omega0, alpha, f0 } = params;
   const span = Math.max(0.25 * omega0, Math.min(0.6 * omega0, 1.5 * alpha + 0.25 * omega0));
   const omegaMin = Math.max(0.5, omega0 - span);
   const omegaMax = omega0 + span;
 
-  // Safe transient duration (capped so tiny alpha stays responsive in UI)
-  const dampTime = Math.min(180, Math.max(12, 8 / Math.max(alpha, 0.02)));
+  // Skip transient (~10 / alpha) with a safe upper cap for browser responsiveness
+  const dampTime = Math.min(310, Math.max(12, 10 / Math.max(alpha, 0.02)));
   const measureWindow = Math.max(8, (4 * Math.PI) / Math.max(omega0, 1));
   const sweepH = Math.min(0.02, Math.max(0.005, 0.15 / Math.max(omega0, 1)));
 
+  const peakW = resonancePeakFrequency(omega0, alpha);
+  const peakTheory =
+    peakW >= omegaMin && peakW <= omegaMax
+      ? theoreticalAmplitude(peakW, omega0, alpha, f0)
+      : 0;
+
   const points: ResonancePoint[] = [];
-  let maxAmp = 0.01;
+  let maxAmp = Math.max(0.01, peakTheory);
 
   for (let i = 0; i < numPoints; i++) {
     const w =

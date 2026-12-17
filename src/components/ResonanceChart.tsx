@@ -79,19 +79,22 @@ export function ResonanceChart({
     ctx.fillText(`${omegaMax.toFixed(1)} rad/s`, width - pad.right, height - 7);
     ctx.textAlign = "left";
 
-    if (points.length >= 2) {
-      // Theoretical continuous curve
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      points.forEach((pt, idx) => {
-        const px = mapX(pt.omega);
-        const py = mapY(pt.amplitudeTheory);
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
-      });
-      ctx.stroke();
+    // Theoretical continuous curve (dense sampling so sharp resonance peaks never clip)
+    const theorySamples = 200;
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i <= theorySamples; i++) {
+      const w = omegaMin + (span * i) / theorySamples;
+      const amp = theoreticalAmplitude(w, params.omega0, params.alpha, params.f0);
+      const px = mapX(w);
+      const py = mapY(amp);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
 
+    if (points.length >= 2) {
       // Numerical RK4 sample markers
       ctx.fillStyle = "#c8ff2e";
       for (const pt of points) {

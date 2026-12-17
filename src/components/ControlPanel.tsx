@@ -221,7 +221,7 @@ export function ControlPanel({
           <span className="font-mono-num text-[var(--fg-primary)]">{speed}x</span>
         </div>
         <div className="grid grid-cols-4 gap-1">
-          {[0.25, 0.5, 1, 2].map((s) => (
+          {[0.5, 1, 2, 5].map((s) => (
             <button
               key={s}
               type="button"
