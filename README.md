@@ -145,4 +145,4 @@ npm run build
 npm run preview
 ```
 
-L'output statico generato in `dist/` può essere pubblicato su qualsiasi servizio di hosting statico (Cloudflare Pages, GitHub Pages, Vercel, ecc.).
+L'output statico generato in `dist/` è configurato per il deploy su **Cloudflare Workers (Static Assets)** tramite [`wrangler.jsonc`](wrangler.jsonc) (`npm run build` + `npx wrangler deploy`, con `NODE_VERSION=22`), ed è online su [oscillatore-rk4.giuseppediplacido1.workers.dev](https://oscillatore-rk4.giuseppediplacido1.workers.dev/).
